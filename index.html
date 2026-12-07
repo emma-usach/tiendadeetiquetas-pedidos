@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Pedido de etiquetas escolares · Tienda de Etiquetas</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+#tde{--bg:#fff7fb;--surface:#ffffff;--text:#2a1a26;--muted:#6f5a68;--pink:#C0519A;--pink-ink:#ffffff;--mint:#5EC1A5;--mint-soft:#e3f6f0;--line:#ecd3e2;--focus:#2a1a26;--red:#c62828;
+ box-sizing:border-box;max-width:520px;margin:0 auto;padding:12px 4px 32px;color:var(--text);font-family:"Nunito",system-ui,sans-serif;font-size:17px;line-height:1.5;text-align:left}
+#tde *,#tde *::before,#tde *::after{box-sizing:border-box}
+#tde h1{font-family:"Fredoka",system-ui,sans-serif;font-weight:600;font-size:2rem;line-height:1.1;margin:0 0 10px;color:var(--pink)}
+#tde .lead{margin:0 0 24px;color:var(--muted)}
+#tde .step{background:var(--surface);border:2px solid var(--line);border-radius:22px;padding:20px;margin-bottom:16px}
+#tde .step h2{font-family:"Fredoka",system-ui,sans-serif;font-weight:500;font-size:1.25rem;margin:0 0 6px;color:var(--text)}
+#tde .step p{margin:0 0 14px;color:var(--muted)}
+#tde .btn-designs{display:block;text-align:center;text-decoration:none;background:var(--mint);color:#10352b;font-weight:700;border-radius:999px;padding:14px 20px;font-size:1.05rem}
+#tde label,#tde .legend{display:block;font-weight:700;margin:16px 0 6px;color:var(--text)}
+#tde .hint{font-weight:400;color:var(--muted);font-size:.9rem}
+#tde input[type=text],#tde textarea{display:block;width:100%;font:inherit;color:var(--text);background:var(--bg);border:2px solid var(--line);border-radius:14px;padding:12px 14px;margin:0;box-shadow:none}
+#tde textarea{min-height:84px;resize:vertical}
+#tde fieldset{border:0;padding:0;margin:0;min-width:0}
+#tde .kits{display:grid;gap:8px}
+#tde .kit{position:relative;margin:0;font-weight:600}
+#tde .kit input{position:absolute;opacity:0;pointer-events:none}
+#tde .kit span{display:block;border:2px solid var(--line);background:var(--bg);border-radius:14px;padding:12px 14px;font-weight:600;cursor:pointer}
+#tde .kit small{display:block;font-weight:400;color:var(--muted)}
+#tde .kit input:checked + span{border-color:var(--pink);background:var(--mint-soft);box-shadow:inset 0 0 0 1px var(--pink)}
+#tde .kit input:focus-visible + span,#tde input:focus-visible,#tde textarea:focus-visible,#tde a:focus-visible,#tde button:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+#tde .send{display:block;width:100%;margin:22px 0 0;border:0;cursor:pointer;font-family:"Fredoka",system-ui,sans-serif;font-weight:500;font-size:1.2rem;background:var(--pink);color:var(--pink-ink);border-radius:999px;padding:16px 20px;text-transform:none}
+#tde .err{display:none;margin-top:14px;padding:12px 14px;border-radius:14px;background:#fdecec;border:2px solid var(--red);color:var(--red);font-weight:700}
+#tde .err.show{display:block}
+#tde .req{color:var(--red);font-weight:700;margin-left:2px}
+#tde .opt{display:inline-block;font-size:.75rem;font-weight:700;letter-spacing:.02em;background:#efe6ec;color:var(--muted);border-radius:999px;padding:1px 9px;margin-left:6px;vertical-align:2px}
+#tde .reqnote{margin:0 0 4px;font-size:.9rem;color:var(--muted)}
+#tde input.bad{border-color:var(--red);background:#fdf3f3}
+#tde fieldset.bad .kit span{border-color:var(--red);background:#fdf3f3}
+#tde fieldset.bad .kit input:checked + span{border-color:var(--pink);background:var(--mint-soft)}
+#tde .fielderr{display:none;color:var(--red);font-size:.9rem;font-weight:700;margin-top:6px}
+#tde .fielderr.show{display:block}
+#tde .again{display:block;width:100%;margin:12px 0 0;cursor:pointer;font-family:"Fredoka",system-ui,sans-serif;font-weight:500;font-size:1.1rem;background:transparent;color:var(--pink);border:2px solid var(--pink);border-radius:999px;padding:14px 20px}
+#tde .hide{display:none!important}
+#tde .foot{margin-top:16px;text-align:center;color:var(--muted);font-size:.9rem}
+#tde .foot a{color:var(--pink);font-weight:700}
+</style>
+<style>body{margin:0;background:#fff7fb}</style>
+</head>
+<body>
+<div id="tde">
+  <h1>Armá tu pedido de etiquetas escolares</h1>
+  <p class="lead">Tenemos muchas temáticas y cada una tiene varios diseños. Cada kit lleva un solo diseño, de la temática que vos elijas. Después te escribo con la muestra para que la apruebes.</p>
+
+  <section class="step">
+    <h2>1. Elegí tu diseño</h2>
+    <p>Mirá las temáticas y anotá el nombre de un solo diseño por kit. ¿No lo encontrás? Adjuntá la imagen que querés en WhatsApp y probamos si se puede hacer.</p>
+    <a class="btn-designs" id="designsLink" href="https://www.tiendadeetiquetas.com.ar/disenosytematicas/" target="_blank" rel="noopener">Ver diseños</a>
+  </section>
+
+  <form class="step" id="pedido" novalidate>
+    <h2>2. Completá los datos</h2>
+    <p class="reqnote">Los campos con <span class="req">*</span> son obligatorios.</p>
+
+    <fieldset id="f-kit" aria-labelledby="kitlbl">
+      <span class="legend" id="kitlbl">¿Qué kit querés?<span class="req" aria-hidden="true">*</span></span>
+      <div class="kits">
+        <label class="kit"><input type="radio" name="kit" value="Kit Mini (papel autoadhesivo)"><span>Kit Mini <small>40 etiquetas en papel autoadhesivo, $11.900</small></span></label>
+        <label class="kit"><input type="radio" name="kit" value="Kit Mini (OPP resistente al agua)"><span>Kit Mini OPP <small>40 etiquetas resistentes al agua, $15.900</small></span></label>
+        <label class="kit"><input type="radio" name="kit" value="Kit Smart"><span>Kit Smart <small>70 etiquetas, $17.900</small></span></label>
+        <label class="kit"><input type="radio" name="kit" value="Kit Full"><span>Kit Full <small>164 etiquetas, $24.900</small></span></label>
+        <label class="kit"><input type="radio" name="kit" value="Promo: Kit Full + Kit Mini OPP"><span>Promo de diciembre <small>Kit Full + Kit Mini OPP resistente al agua, $29.900</small></span></label>
+        <label class="kit"><input type="radio" name="kit" value="Quiero que me ayudes a elegir"><span>Quiero que me ayudes a elegir</span></label>
+      </div>
+    </fieldset>
+    <div class="fielderr" id="e-kit">Elegí un kit.</div>
+
+    <label for="tema">Temática<span class="req" aria-hidden="true">*</span> <span class="hint">ej. Boca Juniors</span></label>
+    <input type="text" id="tema" autocomplete="off" aria-required="true">
+    <div class="fielderr" id="e-tema">Escribí la temática.</div>
+
+    <label for="diseno">Nombre del diseño<span class="req" aria-hidden="true">*</span> <span class="hint">ej. Tobías, o escribí “imagen adjunta”</span></label>
+    <input type="text" id="diseno" autocomplete="off" aria-required="true">
+    <div class="fielderr" id="e-diseno">Escribí el nombre del diseño.</div>
+
+    <label for="nombre">Nombre en las etiquetas<span class="req" aria-hidden="true">*</span> <span class="hint">ej. Juan Pérez</span></label>
+    <input type="text" id="nombre" autocomplete="name" aria-required="true">
+    <div class="fielderr" id="e-nombre">Escribí el nombre que va en las etiquetas.</div>
+
+    <label for="grado">¿Querés agregar el grado?<span class="opt">Opcional</span> <span class="hint">ej. 3.° B</span></label>
+    <input type="text" id="grado" autocomplete="off">
+
+    <label for="tipo">¿Querés cambiar la tipografía?<span class="opt">Opcional</span> <span class="hint">ej. el diseño de Tobías con la letra del de Juan</span></label>
+    <input type="text" id="tipo" autocomplete="off">
+
+    <label for="color">¿Querés cambiar el color de la letra?<span class="opt">Opcional</span> <span class="hint">ej. en celeste</span></label>
+    <input type="text" id="color" autocomplete="off">
+
+    <label for="extra">¿Querés aclarar algo?<span class="opt">Opcional</span></label>
+    <textarea id="extra"></textarea>
+
+    <fieldset id="f-ent" aria-labelledby="entlbl">
+      <span class="legend" id="entlbl">¿Retirás o necesitás envío?<span class="req" aria-hidden="true">*</span></span>
+      <div class="kits">
+        <label class="kit"><input type="radio" name="ent" value="Retiro por Villa Crespo"><span>Retiro por Villa Crespo</span></label>
+        <label class="kit"><input type="radio" name="ent" value="Envío en CABA ($7.900)"><span>Envío en CABA <small>$7.900</small></span></label>
+        <label class="kit"><input type="radio" name="ent" value="Envío fuera de capital"><span>Envío fuera de capital</span></label>
+      </div>
+    </fieldset>
+    <div class="fielderr" id="e-ent">Elegí cómo lo recibís.</div>
+    <div id="fuera" class="hide hint" style="margin-top:8px">Para envíos fuera de capital, te paso el link de la tienda para hacer la compra.</div>
+    <div id="dirwrap" class="hide">
+      <label for="dir">¿Dónde sería el envío?<span class="req" aria-hidden="true">*</span> <span class="hint">dirección y barrio o localidad</span></label>
+      <input type="text" id="dir" autocomplete="street-address" aria-required="true">
+      <div class="fielderr" id="e-dir">Escribí la dirección del envío.</div>
+    </div>
+
+    <div class="err" id="err" role="alert">Te faltan completar los campos marcados en rojo.</div>
+    <button type="submit" class="send">Enviar mi pedido por WhatsApp</button>
+  </form>
+
+  <section class="step hide" id="gracias">
+    <h2>¡Muchas gracias! 💕</h2>
+    <p>En las próximas 48 horas vas a recibir tu muestra digital por WhatsApp.</p>
+    <p>Último paso: tocá el botón y enviá tu pedido por WhatsApp para que nos llegue.</p>
+    <a class="btn-designs" id="wa" href="#" target="_blank" rel="noopener">Abrir WhatsApp y enviar</a>
+    <p style="margin-top:16px">¿No se abrió? Copiá tu pedido y pegalo en nuestro chat.</p>
+    <textarea id="msgtxt" readonly></textarea>
+    <button type="button" class="send" id="copiar">Copiar mi pedido</button>
+    <button type="button" class="again" id="otro">Hacer otro pedido</button>
+  </section>
+
+  <p class="foot">Se abre WhatsApp con tu pedido escrito. Si querés que probemos otro diseño, adjuntá la imagen en ese mismo chat y tocá enviar.<br><a href="https://wa.me/5491133038771?text=%C2%A1Hola!%20Quiero%20hacer%20un%20pedido%20de%20etiquetas%20escolares">¿Algo no funciona? Escribinos directo por WhatsApp</a></p>
+</div>
+<script>
+(function(){
+  var WHATSAPP = "5491133038771";
+  var f = document.getElementById("pedido");
+  var err = document.getElementById("err");
+  function $(id){ return document.getElementById(id); }
+  function setBad(box, msgId, bad){
+    box.classList.toggle("bad", bad);
+    $(msgId).classList.toggle("show", bad);
+    if(box.tagName === "INPUT") box.setAttribute("aria-invalid", bad ? "true" : "false");
+  }
+  function dirNeeded(){
+    var e = f.querySelector('input[name="ent"]:checked');
+    return !!e && e.value.indexOf("Retiro") !== 0;
+  }
+  ["tema","diseno","nombre","dir"].forEach(function(id){
+    $(id).setAttribute("aria-describedby", "e-" + id);
+    $(id).addEventListener("input", function(){
+      if(this.value.trim()) setBad(this, "e-" + id, false);
+      if(!f.querySelector(".bad")) err.classList.remove("show");
+    });
+  });
+  ["kit","ent"].forEach(function(n){
+    f.querySelectorAll('input[name="' + n + '"]').forEach(function(r){
+      r.addEventListener("change", function(){
+        setBad($("f-" + n), "e-" + n, false);
+        if(n === "ent" && !dirNeeded()) setBad($("dir"), "e-dir", false);
+        if(!f.querySelector(".bad")) err.classList.remove("show");
+      });
+    });
+  });
+  f.querySelectorAll('input[name="ent"]').forEach(function(r){
+    r.addEventListener("change", function(){
+      var v = f.querySelector('input[name="ent"]:checked').value;
+      document.getElementById("dirwrap").classList.toggle("hide", v.indexOf("Retiro") === 0);
+      document.getElementById("fuera").classList.toggle("hide", v.indexOf("fuera") === -1);
+    });
+  });
+  f.addEventListener("submit", function(e){
+    e.preventDefault();
+    var kit = f.querySelector('input[name="kit"]:checked');
+    var entEl = f.querySelector('input[name="ent"]:checked');
+    var ent = entEl ? entEl.value : "";
+    var dir = document.getElementById("dir").value.trim();
+    var tema = document.getElementById("tema").value.trim();
+    var diseno = document.getElementById("diseno").value.trim();
+    var nombre = document.getElementById("nombre").value.trim();
+    var extra = document.getElementById("extra").value.trim();
+    var grado = document.getElementById("grado").value.trim();
+    var tipo = document.getElementById("tipo").value.trim();
+    var color = document.getElementById("color").value.trim();
+    var checks = [
+      [$("f-kit"), "e-kit", !kit],
+      [$("tema"), "e-tema", !tema],
+      [$("diseno"), "e-diseno", !diseno],
+      [$("nombre"), "e-nombre", !nombre],
+      [$("f-ent"), "e-ent", !ent],
+      [$("dir"), "e-dir", dirNeeded() && !dir]
+    ];
+    var first = null;
+    checks.forEach(function(c){ setBad(c[0], c[1], c[2]); if(c[2] && !first) first = c[0]; });
+    if(first){
+      err.classList.add("show");
+      first.scrollIntoView({behavior: "smooth", block: "center"});
+      var fx = first.tagName === "INPUT" ? first : first.querySelector("input");
+      try { fx.focus({preventScroll: true}); } catch(x) {}
+      return;
+    }
+    err.classList.remove("show");
+    var msg = "¡Hola! Quiero hacer un pedido de etiquetas escolares 💕\n\n" +
+      "Kit: " + kit.value + "\n" +
+      "Temática: " + tema + "\n" +
+      "Diseño: " + diseno + "\n" +
+      "Nombre en las etiquetas: " + nombre +
+      (grado ? "\nGrado: " + grado : "") +
+      (tipo ? "\nCambio de tipografía: " + tipo : "") +
+      (color ? "\nColor de la letra: " + color : "") +
+      "\nEntrega: " + ent + (dir ? " – " + dir : "") +
+      (extra ? "\nAclaración: " + extra : "");
+    var url = "https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent(msg);
+    document.getElementById("wa").href = url;
+    document.getElementById("msgtxt").value = msg;
+    document.getElementById("copiar").onclick = function(){
+      var t = document.getElementById("msgtxt");
+      t.select();
+      try { document.execCommand("copy"); this.textContent = "¡Copiado! Pegalo en WhatsApp"; } catch(x) {}
+    };
+    f.classList.add("hide");
+    document.getElementById("gracias").classList.remove("hide");
+    window.scrollTo(0, 0);
+    try { window.open(url, "_blank"); } catch(x) {}
+  });
+  $("otro").addEventListener("click", function(){
+    f.reset();
+    f.querySelectorAll(".bad").forEach(function(el){ el.classList.remove("bad"); });
+    f.querySelectorAll(".fielderr").forEach(function(el){ el.classList.remove("show"); });
+    err.classList.remove("show");
+    $("dirwrap").classList.add("hide");
+    $("fuera").classList.add("hide");
+    $("copiar").textContent = "Copiar mi pedido";
+    $("msgtxt").value = "";
+    $("gracias").classList.add("hide");
+    f.classList.remove("hide");
+    window.scrollTo(0, 0);
+  });
+})();
+</script>
+</body>
+</html>
