@@ -46,10 +46,6 @@
 #tde .foot a{color:var(--pink);font-weight:700}
 /* Galería de temáticas */
 #tde input[type=search]{display:block;width:100%;font:inherit;color:var(--text);background:var(--bg);border:2px solid var(--line);border-radius:999px;padding:11px 16px;margin:0 0 10px;-webkit-appearance:none;appearance:none}
-#tde .chips{display:flex;gap:6px;overflow-x:auto;padding:2px 2px 8px;margin:0 -2px 6px;scrollbar-width:none}
-#tde .chips::-webkit-scrollbar{display:none}
-#tde .chip{flex:0 0 auto;font:inherit;font-size:.92rem;font-weight:700;border:2px solid var(--line);background:var(--surface);color:var(--text);border-radius:999px;padding:6px 13px;cursor:pointer}
-#tde .chip[aria-pressed=true]{background:var(--pink);border-color:var(--pink);color:var(--pink-ink)}
 #tde .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
 @media (min-width:460px){#tde .grid{grid-template-columns:repeat(4,1fr)}}
 #tde .tema{display:block;width:100%;margin:0;padding:0;border:2px solid var(--line);background:var(--surface);border-radius:14px;overflow:hidden;cursor:pointer;font:inherit;text-align:left;color:var(--text)}
@@ -93,9 +89,8 @@
 
   <section class="step" id="paso1">
     <h2>1. Elegí tu diseño</h2>
-    <p>Tocá una temática para verla grande. Cada temática trae varios diseños y cada uno tiene un nombre de ejemplo: elegí uno solo por kit.</p>
-    <input type="search" id="buscar" placeholder="Buscá: Boca, Frozen, unicornios…" aria-label="Buscar temática" autocomplete="off">
-    <div class="chips" id="chips" role="group" aria-label="Filtrar temáticas"></div>
+    <p>Buscá una temática y tocala para ver sus diseños.</p>
+    <input type="search" id="buscar" placeholder="Buscá: Boca, Frozen, unicornios…" enterkeyhint="search" aria-label="Buscar temática" autocomplete="off">
     <div class="grid" id="grid"></div>
     <p class="none hide" id="nores">No encontramos esa temática. Probá con otra palabra o mandanos tu propia imagen.</p>
     <button type="button" class="more hide" id="more">Ver más temáticas</button>
@@ -195,9 +190,8 @@
 
 <script>
 /* CATÁLOGO DE TEMÁTICAS
-   Cada línea: ["código", "nombre", "filtros", "archivo de la foto en la Tiendanube"]
-   Filtros: n = nuevas, p = personajes, d = deportes, v = variadas, c = con diseño (se pueden combinar, ej. "vd").
-   Para agregar una temática nueva, copiá una línea y cambiá los datos. */
+   Cada línea: ["código", "nombre", "categoría de la tienda (no se usa)", "archivo de la foto en la Tiendanube"]
+   Se muestran en este orden (las más nuevas primero). Para agregar una temática nueva, copiá una línea arriba de todo y cambiá los datos. */
 var CATALOGO = [
   ["T249", "Katseye", "n", "t249-katseye-384cc64e863269d94f17963079151148"],
   ["T248", "Real Madrid", "n", "t248-real-madrid-e38cb67b1a5a9ef82417715254714647"],
@@ -374,27 +368,13 @@ var CATALOGO = [
   }
   /* ---------- Galería de temáticas ---------- */
   var IMG = "https://acdn-us.mitiendanube.com/stores/001/832/438/products/";
-  var FILTROS = [["", "Todas"], ["n", "Nuevas"], ["p", "Personajes"], ["d", "Deportes"], ["v", "Variadas"], ["c", "Con diseño"]];
-  var POR_PAGINA = 24;
-  var filtro = "", busqueda = "", mostrar = POR_PAGINA, actual = null, sel = null;
+  var POR_PAGINA = 6;
+  var busqueda = "", mostrar = POR_PAGINA, actual = null, sel = null;
   function norm(s){ return s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, ""); }
   function foto(t, size){ return IMG + t[3] + (size === "big" ? "-1024-1024.webp" : "-320-0.webp"); }
-  var chips = $("chips");
-  FILTROS.forEach(function(fl){
-    var b = document.createElement("button");
-    b.type = "button"; b.className = "chip"; b.textContent = fl[1];
-    b.setAttribute("aria-pressed", fl[0] === filtro ? "true" : "false");
-    b.addEventListener("click", function(){
-      filtro = fl[0]; mostrar = POR_PAGINA;
-      chips.querySelectorAll(".chip").forEach(function(c){ c.setAttribute("aria-pressed", c === b ? "true" : "false"); });
-      pintar();
-    });
-    chips.appendChild(b);
-  });
   function lista(){
     var q = norm(busqueda.trim());
     return CATALOGO.filter(function(t){
-      if(filtro && t[2].indexOf(filtro) === -1) return false;
       return !q || norm(t[0] + " " + t[1]).indexOf(q) !== -1;
     });
   }
