@@ -44,6 +44,45 @@
 #tde .hide{display:none!important}
 #tde .foot{margin-top:16px;text-align:center;color:var(--muted);font-size:.9rem}
 #tde .foot a{color:var(--pink);font-weight:700}
+/* Galería de temáticas */
+#tde input[type=search]{display:block;width:100%;font:inherit;color:var(--text);background:var(--bg);border:2px solid var(--line);border-radius:999px;padding:11px 16px;margin:0 0 10px;-webkit-appearance:none;appearance:none}
+#tde .chips{display:flex;gap:6px;overflow-x:auto;padding:2px 2px 8px;margin:0 -2px 6px;scrollbar-width:none}
+#tde .chips::-webkit-scrollbar{display:none}
+#tde .chip{flex:0 0 auto;font:inherit;font-size:.92rem;font-weight:700;border:2px solid var(--line);background:var(--surface);color:var(--text);border-radius:999px;padding:6px 13px;cursor:pointer}
+#tde .chip[aria-pressed=true]{background:var(--pink);border-color:var(--pink);color:var(--pink-ink)}
+#tde .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+@media (min-width:460px){#tde .grid{grid-template-columns:repeat(4,1fr)}}
+#tde .tema{display:block;width:100%;margin:0;padding:0;border:2px solid var(--line);background:var(--surface);border-radius:14px;overflow:hidden;cursor:pointer;font:inherit;text-align:left;color:var(--text)}
+#tde .tema img{display:block;width:100%;aspect-ratio:1;object-fit:cover;background:#f6e9f1}
+#tde .tema span{display:block;padding:5px 7px 7px;font-size:.78rem;line-height:1.2;font-weight:700}
+#tde .tema small{display:block;font-weight:600;color:var(--muted);font-size:.72rem}
+#tde .tema.sel{border-color:var(--pink);box-shadow:0 0 0 2px var(--pink)}
+#tde .more{display:block;width:100%;margin:12px 0 0;cursor:pointer;font:inherit;font-weight:700;background:var(--surface);color:var(--pink);border:2px solid var(--pink);border-radius:999px;padding:11px 20px}
+#tde .none{margin:10px 0 0;color:var(--muted)}
+#tde .own{display:block;width:100%;margin:16px 0 0;cursor:pointer;font:inherit;font-weight:700;background:var(--mint-soft);color:#10352b;border:2px dashed var(--mint);border-radius:14px;padding:12px 14px;text-align:center}
+#tde .pick{border:2px solid var(--line);background:var(--bg);border-radius:14px;padding:12px 14px}
+#tde .pick.bad{border-color:var(--red);background:#fdf3f3}
+#tde .pick a{color:var(--pink);font-weight:700}
+#tde .pickrow{display:flex;align-items:center;gap:12px}
+#tde .pickrow img{width:64px;height:64px;border-radius:10px;object-fit:cover;flex:0 0 auto;background:#f6e9f1}
+#tde .pickrow .pt{flex:1;min-width:0;line-height:1.3}
+#tde .pickrow .pt span{display:block;color:var(--muted);font-size:.92rem}
+#tde .pickrow button{flex:0 0 auto;font:inherit;font-weight:700;font-size:.9rem;background:transparent;color:var(--pink);border:2px solid var(--pink);border-radius:999px;padding:6px 12px;cursor:pointer}
+#zoom{border:0;padding:0;margin:auto;width:min(520px,94vw);max-height:94vh;border-radius:22px;background:#fff;color:#2a1a26;font-family:"Nunito",system-ui,sans-serif;font-size:17px;line-height:1.5}
+#zoom::backdrop{background:rgba(42,26,38,.6)}
+#zoom .zbox{padding:16px 16px 20px;position:relative}
+#zoom .zclose{position:absolute;top:8px;right:8px;width:40px;height:40px;border-radius:999px;border:0;background:#f3e6ee;color:#2a1a26;font-size:1.5rem;line-height:1;cursor:pointer}
+#zoom h3{font-family:"Fredoka",system-ui,sans-serif;font-weight:600;font-size:1.3rem;margin:0 48px 10px 0;color:#C0519A;line-height:1.2}
+#zoom h3 small{display:block;font-family:"Nunito",system-ui,sans-serif;font-size:.85rem;color:#6f5a68;font-weight:700}
+#zoom img{display:block;width:100%;aspect-ratio:1;object-fit:contain;border-radius:14px;background:#f6e9f1}
+#zoom label{display:block;font-weight:700;margin:14px 0 4px}
+#zoom .hint{display:block;font-weight:400;color:#6f5a68;font-size:.9rem}
+#zoom input{display:block;width:100%;font:inherit;color:#2a1a26;background:#fff7fb;border:2px solid #ecd3e2;border-radius:14px;padding:12px 14px;margin:6px 0 0;box-sizing:border-box}
+#zoom input.bad{border-color:#c62828;background:#fdf3f3}
+#zoom .fielderr{display:none;color:#c62828;font-size:.9rem;font-weight:700;margin-top:6px}
+#zoom .fielderr.show{display:block}
+#zoom .zok{display:block;width:100%;margin:16px 0 0;border:0;cursor:pointer;font-family:"Fredoka",system-ui,sans-serif;font-weight:500;font-size:1.15rem;background:#C0519A;color:#fff;border-radius:999px;padding:14px 20px}
+#zoom button:focus-visible,#zoom input:focus-visible{outline:3px solid #2a1a26;outline-offset:2px}
 </style>
 <style>body{margin:0;background:#fff7fb}</style>
 </head>
@@ -52,10 +91,15 @@
   <h1>Armá tu pedido de etiquetas escolares</h1>
   <p class="lead">Tenemos muchas temáticas y cada una tiene varios diseños. Cada kit lleva un solo diseño, de la temática que vos elijas. Después te escribo con la muestra para que la apruebes.</p>
 
-  <section class="step">
+  <section class="step" id="paso1">
     <h2>1. Elegí tu diseño</h2>
-    <p>Mirá las temáticas y anotá el nombre de un solo diseño por kit. ¿No lo encontrás? Adjuntá la imagen que querés en WhatsApp y probamos si se puede hacer.</p>
-    <a class="btn-designs" id="designsLink" href="https://www.tiendadeetiquetas.com.ar/disenosytematicas/" target="_blank" rel="noopener">Ver diseños</a>
+    <p>Tocá una temática para verla grande. Cada temática trae varios diseños y cada uno tiene un nombre de ejemplo: elegí uno solo por kit.</p>
+    <input type="search" id="buscar" placeholder="Buscá: Boca, Frozen, unicornios…" aria-label="Buscar temática" autocomplete="off">
+    <div class="chips" id="chips" role="group" aria-label="Filtrar temáticas"></div>
+    <div class="grid" id="grid"></div>
+    <p class="none hide" id="nores">No encontramos esa temática. Probá con otra palabra o mandanos tu propia imagen.</p>
+    <button type="button" class="more hide" id="more">Ver más temáticas</button>
+    <button type="button" class="own" id="propia">¿No está lo que buscás? Usá tu propia imagen</button>
   </section>
 
   <form class="step" id="pedido" novalidate>
@@ -75,13 +119,16 @@
     </fieldset>
     <div class="fielderr" id="e-kit">Elegí un kit.</div>
 
-    <label for="tema">Temática<span class="req" aria-hidden="true">*</span> <span class="hint">ej. Boca Juniors</span></label>
-    <input type="text" id="tema" autocomplete="off" aria-required="true">
-    <div class="fielderr" id="e-tema">Escribí la temática.</div>
-
-    <label for="diseno">Nombre del diseño<span class="req" aria-hidden="true">*</span> <span class="hint">ej. Tobías, o escribí “imagen adjunta”</span></label>
-    <input type="text" id="diseno" autocomplete="off" aria-required="true">
-    <div class="fielderr" id="e-diseno">Escribí el nombre del diseño.</div>
+    <span class="legend" id="picklbl">Tu diseño<span class="req" aria-hidden="true">*</span></span>
+    <div class="pick" id="pick" tabindex="-1" aria-labelledby="picklbl" aria-describedby="e-pick">
+      <div id="pickEmpty">Todavía no elegiste. <a href="#paso1" id="pickGo">Elegilo arriba</a></div>
+      <div class="pickrow hide" id="pickFull">
+        <img id="pickImg" alt="">
+        <div class="pt"><strong id="pickTema"></strong><span id="pickDis"></span></div>
+        <button type="button" id="cambiar">Cambiar</button>
+      </div>
+    </div>
+    <div class="fielderr" id="e-pick">Elegí un diseño en el paso 1.</div>
 
     <label for="nombre">Nombre en las etiquetas<span class="req" aria-hidden="true">*</span> <span class="hint">ej. Juan Pérez</span></label>
     <input type="text" id="nombre" autocomplete="name" aria-required="true">
@@ -123,6 +170,7 @@
     <h2>¡Muchas gracias! 💕</h2>
     <p>En las próximas 48 horas vas a recibir tu muestra digital por WhatsApp.</p>
     <p>Último paso: tocá el botón y enviá tu pedido por WhatsApp para que nos llegue.</p>
+    <p class="hide" id="ownNote" style="color:var(--text);font-weight:700">📎 Acordate de adjuntar tu imagen en ese mismo chat.</p>
     <a class="btn-designs" id="wa" href="#" target="_blank" rel="noopener">Abrir WhatsApp y enviar</a>
     <p style="margin-top:16px">¿No se abrió? Copiá tu pedido y pegalo en nuestro chat.</p>
     <textarea id="msgtxt" readonly></textarea>
@@ -130,9 +178,186 @@
     <button type="button" class="again" id="otro">Hacer otro pedido</button>
   </section>
 
-  <p class="foot">Se abre WhatsApp con tu pedido escrito. Si querés que probemos otro diseño, adjuntá la imagen en ese mismo chat y tocá enviar.<br><a href="https://wa.me/5491133038771?text=%C2%A1Hola!%20Quiero%20hacer%20un%20pedido%20de%20etiquetas%20escolares">¿Algo no funciona? Escribinos directo por WhatsApp</a></p>
+  <p class="foot">Se abre WhatsApp con tu pedido escrito. Si elegiste tu propia imagen, adjuntala en ese mismo chat y tocá enviar.<br><a href="https://wa.me/5491133038771?text=%C2%A1Hola!%20Quiero%20hacer%20un%20pedido%20de%20etiquetas%20escolares">¿Algo no funciona? Escribinos directo por WhatsApp</a></p>
 </div>
+
+<dialog id="zoom" aria-labelledby="ztitle">
+  <form class="zbox" id="zform" method="dialog" novalidate>
+    <button type="button" class="zclose" id="zclose" aria-label="Cerrar">×</button>
+    <h3 id="ztitle"></h3>
+    <img id="zimg" alt="">
+    <label for="zdis">¿Qué diseño te gusta? <span class="hint">Escribí el nombre de ejemplo que tiene la etiqueta, ej. Tomás</span></label>
+    <input type="text" id="zdis" autocomplete="off" aria-describedby="e-zdis">
+    <div class="fielderr" id="e-zdis">Escribí el nombre del diseño que elegiste.</div>
+    <button type="submit" class="zok">Elegir este diseño</button>
+  </form>
+</dialog>
+
 <script>
+/* CATÁLOGO DE TEMÁTICAS
+   Cada línea: ["código", "nombre", "filtros", "archivo de la foto en la Tiendanube"]
+   Filtros: n = nuevas, p = personajes, d = deportes, v = variadas, c = con diseño (se pueden combinar, ej. "vd").
+   Para agregar una temática nueva, copiá una línea y cambiá los datos. */
+var CATALOGO = [
+  ["T249", "Katseye", "n", "t249-katseye-384cc64e863269d94f17963079151148"],
+  ["T248", "Real Madrid", "n", "t248-real-madrid-e38cb67b1a5a9ef82417715254714647"],
+  ["T247", "Chicas Superpoderosas", "n", "t247-chicas-superpoderosas-5d8493bd03c8c11f0317703979321496"],
+  ["T246", "Bluey", "n", "t246-bluey-fc82d182d1e30d8ae517703084396106"],
+  ["T245", "Vecinos Green", "n", "t245-vecinos-green-425aa8343af82ec91e17689301140260"],
+  ["T244", "Demon Slayer", "n", "t244-demon-slayer-101db0db291ecbe30e17688462247212"],
+  ["T243", "Zootopia", "n", "t243-zootopia-2946933c4191cb899617682278400945"],
+  ["T242", "K4OS", "n", "t242-k4os-816bb5d7a11f8a92bc17678181620398"],
+  ["T241", "Lyna", "n", "t241-lyna-cb494abb206102608217678056686202"],
+  ["T240", "K-Pop", "n", "t240-k-pop-73533776bdf2eda56b17660683928157"],
+  ["T239", "Mundial 2026", "n", "t239-mundial-2026-fd38f332f0b4a0500017660673233837"],
+  ["T238", "She Loves 80's", "n", "t238-she-loves-80s-9731f5db98eb2711ce17658102274392"],
+  ["T237", "Gamer Girl", "n", "t237-gamer-girl-19557435a679082ac917658088938061"],
+  ["T236", "Gamer", "p", "t236-gamer-1db7c2d43707c5a7db17658081558157"],
+  ["T235", "Little Twin Stars", "p", "t235-little-twin-stars-a414c089654d8deb8517621939899413"],
+  ["T234", "My Melody", "p", "t234-my-melody-aadfea1c53e6891d8117621910575560"],
+  ["T233", "Snoopy", "p", "t233-snoopy-7bc99ae6f8332f24d217621886109181"],
+  ["T232", "Granja", "vd", "t232-granja-f6f9dc1222c19230a117442116148087"],
+  ["T231", "Booba", "vd", "t231-booba-bdae3beb5b0d1ccb0017442116551856"],
+  ["T230", "Esquí", "vd", "t230-esqui-48c0e28459894b831517369714403696"],
+  ["T229", "Margarita", "p", "t229-margarita-051525b7be67dfdaca17353028959517"],
+  ["T228", "O11CE", "pd", "t228-o11ce-9a83d3c2b98a9ca02c17352380411169"],
+  ["T227", "Intensamente", "p", "t227-intensamente-124cbd5958bcaaebd117349680819251"],
+  ["T226", "Emilia Mernes", "vp", "t226-emilia-mernes-67b3ea1134d0e0c69317341199804113"],
+  ["T225", "Bob Esponja", "p", "t224-bob-esponja-3e1940b4ebec57289c17340375490856"],
+  ["T224", "Believe in Yourself", "vc", "t224-belive-in-yourself-152994959fa9c1cdab17341061623465"],
+  ["T223", "Good Vibes", "vc", "t223-good-vibes-df524ba1cedab76bdd17339382862881"],
+  ["T222", "Girl Power", "vc", "t222-girl-power-226335b2733e916d8217339368999203"],
+  ["T221", "Fórmula 1", "vpd", "t221-formula-1-afc3093f1a379c405417334170592341"],
+  ["T220", "Mariposas", "c", "t220-mariposas-5803f1cc4456d2d16b17089562303790"],
+  ["T219", "Inter Miami", "pd", "t219-inter-miami-6d931dbe3815f997b217061991376870"],
+  ["T218", "Cristiano Ronaldo", "d", "t218-cristiano-ronaldo-2f3326a0678b57383317060233744626"],
+  ["T217", "Espacial", "c", "t217-espacial-240d6072559ce021cf17061990634504"],
+  ["T216", "Kuromi", "p", "t216-kuromi-9f8d24f965a1a2469117054200180648"],
+  ["T215", "Bart Simpson", "p", "t215-bart-simpson-91dd3be616682d8a7417053478947515"],
+  ["T214", "Rugby", "d", "t214-rugby-d892375b2bc1edee2d17050077892616"],
+  ["T213", "Amazing Digital Circus", "p", "t213-amazing-digital-circus-7e5f274000c1aa4e4a17050033768624"],
+  ["T212", "Spyro", "p", "t212-spyro-2662aec6500f56c46917049197225622"],
+  ["T211", "Elemental", "p", "t211-elemental-b867e59e21c9470e4617043988884197"],
+  ["T210", "Garten of Banban", "p", "t210-garten-of-banban-a7bb8848998af914bc17043880561278"],
+  ["T209", "Diamantes", "c", "t209-diamantes-aff8d87d26aa84f46e17043800472569"],
+  ["T208", "Bailarina", "d", "t208-bailarina-49ec3759948372736d17043163533558"],
+  ["T207", "Demon Slayer", "p", "t207-demon-slayer-6cbbfe31003d0eb3f317043162850370"],
+  ["T206", "Stumble Guys", "p", "t206-stumble-guys-c692916b192c0b193617029161935507"],
+  ["T205", "Lilo y Stitch", "p", "t205-lilo-y-stitch-83da8250fd2174811517023222763194"],
+  ["T204", "Cinnamoroll y Pochacco", "p", "t204-cinnamoroll-y-pochacco-9a66898e750747531716965303465811"],
+  ["T203", "La Casa Búho", "p", "t203-la-casa-buho-55523d845cbf98431316965305758937"],
+  ["T202", "Stranger Things", "p", "t202-stranger-things-803feada1cb2a0d63216965304831858"],
+  ["T202", "Stranger Things B", "n", "t202-stranger-things-b-1df70f62eb629423ef17690874294438"],
+  ["T201", "Tini", "p", "t201-tini1-e32e7570a3a8f1bd3016723207629183"],
+  ["T200", "Merlina", "p", "t200-merlina-addams1-c1279598d8843f9e1b16723206701762"],
+  ["T199", "Argentina Campeón Mundial 2022", "vd", "t199-argentina-campeon-mundial-20221-2a6f1efb25fde5a8f516716407659887"],
+  ["T198", "Rosa", "vc", "t198-rosa1-e0290d0e1178a1ebad16684498725245"],
+  ["T197", "Sonic", "p", "7197-sonic1-5bce722103d56b4c8716609317316688"],
+  ["T196", "Mickey", "p", "t196-mickey1-371606eebb5c535ac016468306418505"],
+  ["T195", "Fútbol Femenino", "vd", "t195-futbol-femenino1-c028713ef4d0af28d216462263237432"],
+  ["T194", "Jóvenes Titanes", "p", "t194-jovenes-titanes1-1efe56f308b3dc95e116450728080701"],
+  ["T193", "Naruto", "p", "t193-naruto1-d8ace9423760f111a616447649805462"],
+  ["T192", "Dragón Ball", "p", "t192-dragon-ball1-4fb0a0c25b6b58679916447649281398"],
+  ["T191", "Mandalas", "vc", "t191-mandalas1-4e5af55ae2840e918816444151775974"],
+  ["T190", "Patín", "vd", "t190-patin1-287242ea655921ee1816440157660868"],
+  ["T189", "Tik Tok", "vp", "t189-tik-tok1-358765cf48c66561e616439784824825"],
+  ["T188", "Básquet", "d", "t188-basquet1-fef1cfd6baa184f8d116439783880917"],
+  ["T187", "Glow", "vc", "t187-glow1-ef67327589d3b7580216438951423804"],
+  ["T186", "Roblox", "p", "t186-roblox-9479ef5324933d14f017050081157938"],
+  ["T185", "Huracán", "d", "t185-huracan-92757919a6edaefa9017050664206183"],
+  ["T184", "Tenis", "d", "t184-tenis1-2a5669e8cca74d789716436465434358"],
+  ["T183", "Potpurri 2", "vc", "t183-potpurri-21-f60ba3d3660b3d1e7b16436427905203"],
+  ["T182", "Potpurri 1", "vc", "t182-potpurri-11-d64f38c03dc557880216436423685600"],
+  ["T181", "Minnie", "p", "t181-minnie1-681a1aa1017117d91e16436389001283"],
+  ["T180", "Hockey 1", "vd", "t180-hockey-11-9d648011f83c4912f816434089415363"],
+  ["T179", "Flamencos", "vc", "t179-flamencos1-c1f835a32abcc74c2b16434088764051"],
+  ["T178", "Paw Patroll", "p", "t178-paw-patroll1-56ab5416e7e5e4a6a016431415944974"],
+  ["T177", "París", "vc", "t177-paris1-251b68723c2e4c5e9216430319078255"],
+  ["T176", "Gimnasia", "vd", "t176-gimnasia1-c36a3aec1e9b1e3fb316430318471650"],
+  ["T175", "Pandas", "v", "t175-pandas1-32ba041f739452265d16421810682519"],
+  ["T174", "Rainbow High", "p", "t174-rainbow-high1-06ba8dbec7652894b516418540984965"],
+  ["T173", "Encanto", "p", "t173-encanto1-ae15b5e4157f6414f516418409944633"],
+  ["T172", "Fortnite 1", "p", "t172-fortnite-11-ac8f710f77ae3f9c9b16415017753745"],
+  ["T172", "Fortnite 2", "p", "t172-fortnite-21-e95c0dc506a3c12c8916415018419378"],
+  ["T171", "Fútbol", "d", "t171-futbol1-169c3c3c4a178d7f0916414717829836"],
+  ["T170", "Peppa Pig", "p", "t170-peppa-pig1-19ea4eb114f838190016414717326274"],
+  ["T169", "Gatitos", "v", "t169-gatitos1-d8b4a502cb374914f216413281072698"],
+  ["T168", "Cenicienta", "p", "t168-cenicienta1-34f27c0b062ff47cf516412558969877"],
+  ["T167", "La Sirenita", "p", "t167-la-sirenita1-dc52f0160ab9dbbaf016412469127829"],
+  ["T166", "Mario Bros", "p", "t166-mario-bros1-f0847b1d30e59251d216412447366895"],
+  ["T165", "LOL 1", "p", "t165-lol-11-e53b8f9e0b0f91359d16406232866404"],
+  ["T165", "LOL 2", "p", "t165-lol-21-1b86aa106c9391d90516406233378423"],
+  ["T164", "Free Fire", "p", "t164-free-fire1-190df02f333415b9a316402718682206"],
+  ["T163", "Dinos", "v", "t163-dinos1-5b2d78df55988848f616402711870109"],
+  ["T162", "Flash", "p", "t162-flash1-c1bfc04c3f8813e82e16402600129510"],
+  ["T161", "Dinosaurios", "v", "t161-dinosaurios1-02ee6c66f2b511e80c16401967292841"],
+  ["T160", "Transportes", "v", "t160-transportes1-36cb2de6cfc9cfd9f216401966602802"],
+  ["T159", "Arco Iris", "vc", "t159-arco-iris1-f2a15c21f85541170216401965608841"],
+  ["T158", "Hello Kitty", "p", "t158-hello-kitty1-c692a58e31b0ba259a16374471447256"],
+  ["T157", "Unicornios 1", "v", "t157-unicornios-11-ad8655f06e3e8e701116373450351421"],
+  ["T157", "Unicornios 2", "v", "t157-unicornios-21-705decb74edfd4fb4f16373451276145"],
+  ["T156", "Among Us", "p", "t156-among-us1-0db6dbabb72a2659b516372724539883"],
+  ["T155", "Free Fire", "p", "t155-free-fire1-ca0b5b568e0b7272d916372716421759"],
+  ["T154", "Pusheen", "p", "t154-pusheen1-ba6af07fb24d7d0cfc16372694966760"],
+  ["T153", "Surf", "vd", "t153-surf1-d85a47e4bc02d188ef16372658870280"],
+  ["T152", "Karate", "d", "t152-karate1-091691ed1653cf785316372653486043"],
+  ["T151", "Mike Crack", "p", "t151-mike-crack1-5b0761c1ff7618405416372475430406"],
+  ["T150", "Pikachu", "p", "t150-pikachu1-d4b48907e49f788a9a16343096448519"],
+  ["T149", "Pokemon", "p", "t149-pokemon1-6e733d2c224d4ca13816343095930142"],
+  ["T148", "Ironman", "p", "t148-ironman1-5168fc4072638e787516343094944151"],
+  ["T147", "Simones", "p", "t147-simones1-ce79ddea4cd8abb96916343094472968"],
+  ["T146", "Plantas vs Zombies", "p", "t146-plantas-vs-zombies1-096b4d034c85ce258d16343093919375"],
+  ["T145", "Colores 2", "c", "t145-colores-21-3fe2ea0798db12d88816343093381874"],
+  ["T144", "Colores 1", "c", "t144-colores-11-05e982dd968d3ecdee16343084811906"],
+  ["T143", "Spiderman", "p", "t143-spiderman1-04933a3bc70132971a16343083496933"],
+  ["T142", "Avengers", "p", "t142-avengers1-7bc6628a3e656a48d116343082993913"],
+  ["T141", "Star Wars", "p", "t141-star-wars1-3b39f4e32a100e8a6416343082455413"],
+  ["T140", "Minions", "p", "t140-minions1-7a747017b9100dc14b16343080675842"],
+  ["T139", "Cars", "p", "t139-cars1-082010aa28cc25e37216343080100082"],
+  ["T138", "Frutillitas", "p", "t138-frutillitas1-d193e25e7ee5a133da16343067905295"],
+  ["T137", "Frozen 2", "p", "t137-frozen-21-378089012c68ed2ff516343067320442"],
+  ["T136", "Frozen 1", "p", "t136-frozen-11-ad207deee4a383448316343066602851"],
+  ["T135", "Barbie 1", "p", "t135-barbie1-25805fc24bf5230c0116343065937204"],
+  ["T134", "Monster High", "p", "t134-monster-high1-ee8a4b0766e2fb34a516343064980760"],
+  ["T133", "Jake y los Piratas", "p", "t133-jake-y-los-piratas1-bbd1a63137dc31950b16342575284030"],
+  ["T132", "Capitán America", "p", "t132-capitan-america1-1d037cecfa78dcf74716342574629088"],
+  ["T131", "Vélez", "d", "t131-velez1-21cfb89900e1bcd6b416342573146051"],
+  ["T130", "Tigre", "d", "t130-tigre1-3bb7ebaf45df06ab4b16342572408252"],
+  ["T129", "San Lorenzo", "d", "t129-san-lorenzo1-6c6860978045f3459d16342571635229"],
+  ["T128", "B River", "d", "t128-b-river1-53cbe13845b93e704316372718801215"],
+  ["T128", "River", "d", "t128-river1-345cb0c0778d18e01f16342570804420"],
+  ["T127", "Racing", "d", "t127-racing-722258bd107586589017049161181104"],
+  ["T127", "Racing Campeón", "d", "t127-racing-campeon-2024-efdd667074259984b417334102623355"],
+  ["T126", "PSG", "d", "t126-psg1-70137121228a9c46a916342568532687"],
+  ["T125", "Peñarol", "d", "t125-penarol1-fbc79be9f465bfb23616342567539870"],
+  ["T124", "Lanús", "d", "t124-lanus1-d4acdf28c6ee40cd8916342566792631"],
+  ["T123", "Juventus", "d", "t123-juventus1-30c7a8e88b86dd9c6a16342566211661"],
+  ["T122", "Independiente", "d", "t122-independiente1-42467ab31f3382765416342565544582"],
+  ["T121", "Excursionistas", "d", "t121-excursionistas1-a66133039eab13198d16342564546252"],
+  ["T120", "Estudiantes", "d", "t120-estudiantes1-2969f475a8235080cb16342564006544"],
+  ["T119", "B Boca", "d", "t119-b-boca1-8b4319999666c1134e16372711622648"],
+  ["T119", "Boca", "d", "t119-boca1-1f3b3a322931d16c0f16342562251585"],
+  ["T118", "Barcelona", "d", "t118-barcelona1-3c0396743a14f1df8b16342561510456"],
+  ["T117", "Banfield", "d", "t117-banfield1-83e43554977e50ae6716342560685196"],
+  ["T116", "Argentina", "d", "t116-argentina1-967fc91f2b0ab6393916342557531115"],
+  ["T115", "Princesas Disney", "p", "t115-princesas-disney1-a15dd5c091c5d22e9416342556865440"],
+  ["T114", "Dientes", "v", "t114-dientes1-b12aa9dbd1d215355616342556027125"],
+  ["T113", "Selva", "v", "t113-selva1-67e4995e85d8b52ea816342555061318"],
+  ["T112", "Gaturro", "p", "t112-gaturro1-d65d0cd87a9185bed116342554063137"],
+  ["T111", "Argentina", "v", "t111-argentina1-964345e84ee25e523c16342553261722"],
+  ["T110", "Harry Potter", "p", "t110-harry-potter11-1f528dfa2a2c8169b816342504486721"],
+  ["T110", "Harry Potter B", "p", "t110-b-harry-potter-17dde65b339a379c6717043966818552"],
+  ["T109", "Frida", "p", "t109-frida1-40ec316071ec5a3fc216342504881193"],
+  ["T108", "Búhos", "v", "t108-buhos1-cef8b2a8d0bc08367216342492020582"],
+  ["T107", "Minecraft", "p", "t107-minecraft1-49e4a798ee9b878d6816342491173250"],
+  ["T106", "Hulk", "p", "t106-hulk1-d03c5901dae3622d5616333056956444"],
+  ["T105", "Superman", "p", "t105-superman1-e8a0cbbb387e0f920816333056060092"],
+  ["T104", "Baby Boys", "v", "t104-baby-11-045f101b87dd9fd6cb16333052644842"],
+  ["T103", "Batman 1", "p", "t103-batman-11-b07ccbb24d9941668716333051133189"],
+  ["T102", "Baby Girls", "v", "t102-baby-girls1-e35a649a3b990a9a9216333054130978"],
+  ["T101", "Hadas", "v", "t101-hadas11-406a84d6781d0a76ef16333054680552"],
+  ["T100", "Variados 1", "v", "t100-variados-111-048f5a5bf893dd5c8716333049049818"]
+];
 (function(){
   var WHATSAPP = "5491133038771";
   var f = document.getElementById("pedido");
@@ -147,7 +372,108 @@
     var e = f.querySelector('input[name="ent"]:checked');
     return !!e && e.value.indexOf("Retiro") !== 0;
   }
-  ["tema","diseno","nombre","dir"].forEach(function(id){
+  /* ---------- Galería de temáticas ---------- */
+  var IMG = "https://acdn-us.mitiendanube.com/stores/001/832/438/products/";
+  var FILTROS = [["", "Todas"], ["n", "Nuevas"], ["p", "Personajes"], ["d", "Deportes"], ["v", "Variadas"], ["c", "Con diseño"]];
+  var POR_PAGINA = 24;
+  var filtro = "", busqueda = "", mostrar = POR_PAGINA, actual = null, sel = null;
+  function norm(s){ return s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, ""); }
+  function foto(t, size){ return IMG + t[3] + (size === "big" ? "-1024-1024.webp" : "-320-0.webp"); }
+  var chips = $("chips");
+  FILTROS.forEach(function(fl){
+    var b = document.createElement("button");
+    b.type = "button"; b.className = "chip"; b.textContent = fl[1];
+    b.setAttribute("aria-pressed", fl[0] === filtro ? "true" : "false");
+    b.addEventListener("click", function(){
+      filtro = fl[0]; mostrar = POR_PAGINA;
+      chips.querySelectorAll(".chip").forEach(function(c){ c.setAttribute("aria-pressed", c === b ? "true" : "false"); });
+      pintar();
+    });
+    chips.appendChild(b);
+  });
+  function lista(){
+    var q = norm(busqueda.trim());
+    return CATALOGO.filter(function(t){
+      if(filtro && t[2].indexOf(filtro) === -1) return false;
+      return !q || norm(t[0] + " " + t[1]).indexOf(q) !== -1;
+    });
+  }
+  function pintar(){
+    var l = lista(), g = $("grid");
+    g.innerHTML = "";
+    l.slice(0, mostrar).forEach(function(t){
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "tema" + (sel && sel.t === t ? " sel" : "");
+      var im = document.createElement("img");
+      im.src = foto(t); im.alt = ""; im.loading = "lazy"; im.decoding = "async";
+      var sp = document.createElement("span");
+      sp.textContent = t[1];
+      var sm = document.createElement("small");
+      sm.textContent = t[0];
+      sp.prepend(sm);
+      b.appendChild(im); b.appendChild(sp);
+      b.setAttribute("aria-label", "Ver temática " + t[0] + " " + t[1]);
+      b.addEventListener("click", function(){ abrir(t); });
+      g.appendChild(b);
+    });
+    $("nores").classList.toggle("hide", l.length > 0);
+    $("more").classList.toggle("hide", l.length <= mostrar);
+  }
+  $("buscar").addEventListener("input", function(){ busqueda = this.value; mostrar = POR_PAGINA; pintar(); });
+  $("more").addEventListener("click", function(){ mostrar += POR_PAGINA; pintar(); });
+
+  var zoom = $("zoom"), zdis = $("zdis");
+  function abrir(t){
+    actual = t;
+    $("ztitle").innerHTML = "";
+    var sm = document.createElement("small"); sm.textContent = "Temática " + t[0];
+    $("ztitle").appendChild(sm);
+    $("ztitle").appendChild(document.createTextNode(t[1]));
+    $("zimg").src = foto(t, "big");
+    $("zimg").alt = "Diseños de la temática " + t[1];
+    zdis.value = (sel && sel.t === t) ? sel.dis : "";
+    zdis.classList.remove("bad"); $("e-zdis").classList.remove("show");
+    if(zoom.showModal){ zoom.showModal(); } else { zoom.setAttribute("open", ""); }
+  }
+  function cerrar(){ if(zoom.close){ zoom.close(); } else { zoom.removeAttribute("open"); } }
+  $("zclose").addEventListener("click", cerrar);
+  zoom.addEventListener("click", function(e){ if(e.target === zoom) cerrar(); });
+  zdis.addEventListener("input", function(){ if(this.value.trim()){ this.classList.remove("bad"); $("e-zdis").classList.remove("show"); } });
+  $("zform").addEventListener("submit", function(e){
+    e.preventDefault();
+    var d = zdis.value.trim();
+    if(!d){ zdis.classList.add("bad"); $("e-zdis").classList.add("show"); zdis.focus(); return; }
+    elegir({t: actual, dis: d});
+    cerrar();
+  });
+  $("propia").addEventListener("click", function(){ elegir({own: true}); });
+  function elegir(s){
+    sel = s;
+    $("pickEmpty").classList.add("hide");
+    $("pickFull").classList.remove("hide");
+    if(s.own){
+      $("pickImg").classList.add("hide");
+      $("pickTema").textContent = "Tu propia imagen";
+      $("pickDis").textContent = "La adjuntás en el chat de WhatsApp";
+    } else {
+      $("pickImg").classList.remove("hide");
+      $("pickImg").src = foto(s.t);
+      $("pickTema").textContent = s.t[0] + " " + s.t[1];
+      $("pickDis").textContent = "Diseño: " + s.dis;
+    }
+    setBad($("pick"), "e-pick", false);
+    if(!f.querySelector(".bad")) err.classList.remove("show");
+    pintar();
+    $("pick").scrollIntoView({behavior: "smooth", block: "center"});
+  }
+  function irAGaleria(e){ if(e) e.preventDefault(); $("paso1").scrollIntoView({behavior: "smooth", block: "start"}); }
+  $("cambiar").addEventListener("click", irAGaleria);
+  $("pickGo").addEventListener("click", irAGaleria);
+  pintar();
+  /* ---------- Fin galería ---------- */
+
+  ["nombre","dir"].forEach(function(id){
     $(id).setAttribute("aria-describedby", "e-" + id);
     $(id).addEventListener("input", function(){
       if(this.value.trim()) setBad(this, "e-" + id, false);
@@ -176,8 +502,6 @@
     var entEl = f.querySelector('input[name="ent"]:checked');
     var ent = entEl ? entEl.value : "";
     var dir = document.getElementById("dir").value.trim();
-    var tema = document.getElementById("tema").value.trim();
-    var diseno = document.getElementById("diseno").value.trim();
     var nombre = document.getElementById("nombre").value.trim();
     var extra = document.getElementById("extra").value.trim();
     var grado = document.getElementById("grado").value.trim();
@@ -185,8 +509,7 @@
     var color = document.getElementById("color").value.trim();
     var checks = [
       [$("f-kit"), "e-kit", !kit],
-      [$("tema"), "e-tema", !tema],
-      [$("diseno"), "e-diseno", !diseno],
+      [$("pick"), "e-pick", !sel],
       [$("nombre"), "e-nombre", !nombre],
       [$("f-ent"), "e-ent", !ent],
       [$("dir"), "e-dir", dirNeeded() && !dir]
@@ -196,15 +519,18 @@
     if(first){
       err.classList.add("show");
       first.scrollIntoView({behavior: "smooth", block: "center"});
-      var fx = first.tagName === "INPUT" ? first : first.querySelector("input");
+      var fx = first.tagName === "INPUT" ? first : (first.querySelector("input") || first);
       try { fx.focus({preventScroll: true}); } catch(x) {}
       return;
     }
     err.classList.remove("show");
     var msg = "¡Hola! Quiero hacer un pedido de etiquetas escolares 💕\n\n" +
       "Kit: " + kit.value + "\n" +
-      "Temática: " + tema + "\n" +
-      "Diseño: " + diseno + "\n" +
+      (sel.own
+        ? "Diseño: mi propia imagen (la adjunto en este chat)\n"
+        : "Temática: " + sel.t[0] + " " + sel.t[1] + "\n" +
+          "Diseño: " + sel.dis + "\n" +
+          "Foto de la temática: " + foto(sel.t, "big") + "\n") +
       "Nombre en las etiquetas: " + nombre +
       (grado ? "\nGrado: " + grado : "") +
       (tipo ? "\nCambio de tipografía: " + tipo : "") +
@@ -220,6 +546,8 @@
       try { document.execCommand("copy"); this.textContent = "¡Copiado! Pegalo en WhatsApp"; } catch(x) {}
     };
     f.classList.add("hide");
+    $("paso1").classList.add("hide");
+    $("ownNote").classList.toggle("hide", !sel.own);
     document.getElementById("gracias").classList.remove("hide");
     window.scrollTo(0, 0);
     try { window.open(url, "_blank"); } catch(x) {}
@@ -234,6 +562,11 @@
     $("copiar").textContent = "Copiar mi pedido";
     $("msgtxt").value = "";
     $("gracias").classList.add("hide");
+    sel = null;
+    $("pickEmpty").classList.remove("hide");
+    $("pickFull").classList.add("hide");
+    $("paso1").classList.remove("hide");
+    pintar();
     f.classList.remove("hide");
     window.scrollTo(0, 0);
   });

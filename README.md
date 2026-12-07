@@ -17,3 +17,4 @@ Cosas que se cambian seguido:
 - **Precios y kits:** buscá `class="kit"` en `index.html`.
 - **Número de WhatsApp:** buscá `WHATSAPP` (y el enlace `wa.me` al final de la página).
 - **Promo del mes:** buscá `Promo de`.
+- **Temáticas de la galería:** buscá `var CATALOGO`. Cada línea es una temática: `["T250", "Nombre", "p", "archivo-de-la-foto"]`. El archivo de la foto es el nombre de la imagen en la Tiendanube, sin el `-1024-1024.webp` del final. Filtros: `n` nuevas, `p` personajes, `d` deportes, `v` variadas, `c` con diseño.
