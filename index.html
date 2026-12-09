@@ -27,6 +27,7 @@
 #tde .kit input{position:absolute;opacity:0;pointer-events:none}
 #tde .kit span{display:block;border:2px solid var(--line);background:var(--bg);border-radius:14px;padding:12px 14px;font-weight:600;cursor:pointer}
 #tde .kit small{display:block;font-weight:400;color:var(--muted)}
+#tde .kit .price{display:block;margin-top:2px;font-size:1.1rem;font-weight:800;color:var(--pink)}
 #tde .kit input:checked + span{border-color:var(--pink);background:var(--mint-soft);box-shadow:inset 0 0 0 1px var(--pink)}
 #tde .kit input:focus-visible + span,#tde input:focus-visible,#tde textarea:focus-visible,#tde a:focus-visible,#tde button:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
 #tde .send{display:block;width:100%;margin:22px 0 0;border:0;cursor:pointer;font-family:"Fredoka",system-ui,sans-serif;font-weight:500;font-size:1.2rem;background:var(--pink);color:var(--pink-ink);border-radius:999px;padding:16px 20px;text-transform:none}
@@ -93,14 +94,14 @@
     <p class="reqnote">Los campos con <span class="req">*</span> son obligatorios.</p>
 
     <fieldset id="f-kit" aria-labelledby="kitlbl">
-      <span class="legend" id="kitlbl">¿Qué kit querés?<span class="req" aria-hidden="true">*</span></span>
+      <span class="legend" id="kitlbl">¿Cuál de estos kits preferís?<span class="req" aria-hidden="true">*</span></span>
       <div class="kits">
-        <label class="kit"><input type="radio" name="kit" value="Kit Mini (papel autoadhesivo)"><span>Kit Mini <small>40 etiquetas en papel autoadhesivo, $11.900</small></span></label>
-        <label class="kit"><input type="radio" name="kit" value="Kit Mini (OPP resistente al agua)"><span>Kit Mini OPP <small>40 etiquetas resistentes al agua, $15.900</small></span></label>
-        <label class="kit"><input type="radio" name="kit" value="Kit Smart"><span>Kit Smart <small>70 etiquetas, $17.900</small></span></label>
-        <label class="kit"><input type="radio" name="kit" value="Kit Full"><span>Kit Full <small>164 etiquetas, $24.900</small></span></label>
-        <label class="kit"><input type="radio" name="kit" value="Promo: Kit Full + Kit Mini OPP"><span>Promo de diciembre <small>Kit Full + Kit Mini OPP resistente al agua, $29.900</small></span></label>
-        <label class="kit"><input type="radio" name="kit" value="Quiero que me ayudes a elegir"><span>Quiero que me ayudes a elegir</span></label>
+        <label class="kit"><input type="radio" name="kit" value="Kit Full"><span>Kit Full <small>164 etiquetas</small><b class="price">$24.900</b></span></label>
+        <label class="kit"><input type="radio" name="kit" value="Kit Smart"><span>Kit Smart <small>70 etiquetas</small><b class="price">$17.900</b></span></label>
+        <label class="kit"><input type="radio" name="kit" value="Kit Mini (papel autoadhesivo)"><span>Kit Mini <small>40 etiquetas en papel autoadhesivo</small><b class="price">$11.900</b></span></label>
+        <label class="kit"><input type="radio" name="kit" value="Kit Mini (OPP resistente al agua)"><span>Kit Mini OPP <small>40 etiquetas resistentes al agua</small><b class="price">$15.900</b></span></label>
+        <label class="kit"><input type="radio" name="kit" value="Promo: Kit Full + Kit Mini OPP"><span>¡APROVECHÁ NUESTRA SUPER PROMO! <small>Kit Full + Kit Mini OPP resistente al agua</small><b class="price">$34.900</b></span></label>
+        <label class="kit"><input type="radio" name="kit" value="Quiero otro diseño"><span>Quiero otro diseño</span></label>
       </div>
     </fieldset>
     <div class="fielderr" id="e-kit">Elegí un kit.</div>
@@ -151,7 +152,7 @@
       <span class="legend" id="entlbl">¿Retirás o necesitás envío?<span class="req" aria-hidden="true">*</span></span>
       <div class="kits">
         <label class="kit"><input type="radio" name="ent" value="Retiro por Villa Crespo"><span>Retiro por Villa Crespo</span></label>
-        <label class="kit"><input type="radio" name="ent" value="Envío en CABA ($7.900)"><span>Envío en CABA <small>$7.900</small></span></label>
+        <label class="kit"><input type="radio" name="ent" value="Envío en CABA ($7.900)"><span>Envío en CABA <b class="price">$7.900</b></span></label>
         <label class="kit"><input type="radio" name="ent" value="Envío fuera de capital"><span>Envío fuera de capital</span></label>
       </div>
     </fieldset>
