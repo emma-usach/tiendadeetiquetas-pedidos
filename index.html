@@ -87,18 +87,9 @@
   <h1>Armá tu pedido de etiquetas escolares</h1>
   <p class="lead">Tenemos muchas temáticas y cada una tiene varios diseños. Cada kit lleva un solo diseño, de la temática que vos elijas. Luego te enviaremos la muestra para su aprobación.</p>
 
-  <section class="step" id="paso1">
-    <h2>1. Elegí tu diseño</h2>
-    <p>Buscá una temática y tocala para ver sus diseños.</p>
-    <input type="search" id="buscar" placeholder="Buscá: Boca, Frozen, unicornios…" enterkeyhint="search" aria-label="Buscar temática" autocomplete="off">
-    <div class="grid" id="grid"></div>
-    <p class="none hide" id="nores">No encontramos esa temática. Probá con otra palabra o mandanos tu propia imagen.</p>
-    <button type="button" class="more hide" id="more">Ver más temáticas</button>
-    <button type="button" class="own" id="propia">¿No está lo que buscás? Usá tu propia imagen</button>
-  </section>
-
-  <form class="step" id="pedido" novalidate>
-    <h2>2. Completá los datos</h2>
+  <form id="pedido" novalidate>
+  <section class="step" id="paso0">
+    <h2>1. Elegí tu kit</h2>
     <p class="reqnote">Los campos con <span class="req">*</span> son obligatorios.</p>
 
     <fieldset id="f-kit" aria-labelledby="kitlbl">
@@ -114,16 +105,31 @@
     </fieldset>
     <div class="fielderr" id="e-kit">Elegí un kit.</div>
 
-    <span class="legend" id="picklbl">Tu diseño<span class="req" aria-hidden="true">*</span></span>
+  </section>
+
+  <section class="step" id="paso1">
+    <h2>2. Elegí tu diseño</h2>
+    <p>Buscá una temática y tocala para ver sus diseños.</p>
+    <input type="search" id="buscar" placeholder="Buscá: Boca, Frozen, unicornios…" enterkeyhint="search" aria-label="Buscar temática" autocomplete="off">
+    <div class="grid" id="grid"></div>
+    <p class="none hide" id="nores">No encontramos esa temática. Probá con otra palabra o mandanos tu propia imagen.</p>
+    <button type="button" class="more hide" id="more">Ver más temáticas</button>
+    <button type="button" class="own" id="propia">¿No está lo que buscás? Usá tu propia imagen</button>
+
+    <span class="legend" id="picklbl">Tu diseño elegido<span class="req" aria-hidden="true">*</span></span>
     <div class="pick" id="pick" tabindex="-1" aria-labelledby="picklbl" aria-describedby="e-pick">
-      <div id="pickEmpty">Todavía no elegiste. <a href="#paso1" id="pickGo">Elegilo arriba</a></div>
+      <div id="pickEmpty">Todavía no elegiste. <a href="#paso1" id="pickGo">Tocá una temática de arriba</a></div>
       <div class="pickrow hide" id="pickFull">
         <img id="pickImg" alt="">
         <div class="pt"><strong id="pickTema"></strong><span id="pickDis"></span></div>
         <button type="button" id="cambiar">Cambiar</button>
       </div>
     </div>
-    <div class="fielderr" id="e-pick">Elegí un diseño en el paso 1.</div>
+    <div class="fielderr" id="e-pick">Elegí un diseño.</div>
+  </section>
+
+  <section class="step" id="paso2">
+    <h2>3. Completá tus datos</h2>
 
     <label for="nombre">Nombre en las etiquetas<span class="req" aria-hidden="true">*</span> <span class="hint">ej. Juan Pérez</span></label>
     <input type="text" id="nombre" autocomplete="name" aria-required="true">
@@ -159,6 +165,7 @@
 
     <div class="err" id="err" role="alert">Te faltan completar los campos marcados en rojo.</div>
     <button type="submit" class="send">Enviar mi pedido por WhatsApp</button>
+  </section>
   </form>
 
   <section class="step hide" id="gracias">
@@ -400,6 +407,7 @@ var CATALOGO = [
     $("nores").classList.toggle("hide", l.length > 0);
     $("more").classList.toggle("hide", l.length <= mostrar);
   }
+  $("buscar").addEventListener("keydown", function(e){ if(e.key === "Enter"){ e.preventDefault(); this.blur(); } });
   $("buscar").addEventListener("input", function(){ busqueda = this.value; mostrar = POR_PAGINA; pintar(); });
   $("more").addEventListener("click", function(){ mostrar += POR_PAGINA; pintar(); });
 
@@ -542,7 +550,7 @@ var CATALOGO = [
     $("copiar").textContent = "Copiar mi pedido";
     $("msgtxt").value = "";
     $("gracias").classList.add("hide");
-    sel = null;
+    sel = null; busqueda = ""; mostrar = POR_PAGINA;
     $("pickEmpty").classList.remove("hide");
     $("pickFull").classList.add("hide");
     $("paso1").classList.remove("hide");
