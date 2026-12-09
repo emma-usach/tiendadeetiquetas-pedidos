@@ -85,6 +85,18 @@
 #zoom .fielderr.show{display:block}
 #zoom .zok{display:block;width:100%;margin:16px 0 0;border:0;cursor:pointer;font-family:"Fredoka",system-ui,sans-serif;font-weight:500;font-size:1.15rem;background:#C0519A;color:#fff;border-radius:999px;padding:14px 20px}
 #zoom button:focus-visible,#zoom input:focus-visible{outline:3px solid #2a1a26;outline-offset:2px}
+/* Promo destacada */
+#tde .kit.promo{margin-top:10px}
+#tde .kit.promo > span{position:relative;background:linear-gradient(135deg,#C0519A,#a23d82);border-color:#a23d82;color:#fff;padding:24px 16px 16px;font-family:"Fredoka",system-ui,sans-serif;font-weight:600;font-size:1.2rem;line-height:1.2;box-shadow:0 8px 22px rgba(192,81,154,.35)}
+#tde .kit.promo small{color:#ffe3f3;font-family:"Nunito",system-ui,sans-serif;font-size:.95rem;font-weight:600;margin-top:6px}
+#tde .kit.promo .was{display:inline-block;margin-top:8px;margin-right:8px;color:#ffd3ec;font-family:"Nunito",system-ui,sans-serif;font-size:1rem;font-weight:600}
+#tde .kit.promo .price{display:inline-block;color:#fff;font-size:1.6rem;font-family:"Nunito",system-ui,sans-serif}
+#tde .kit.promo .badge{position:absolute;top:-12px;left:14px;font-style:normal;font-family:"Nunito",system-ui,sans-serif;font-size:.85rem;font-weight:800;background:var(--mint);color:#10352b;border-radius:999px;padding:3px 12px;box-shadow:0 2px 6px rgba(0,0,0,.15);animation:tdepulse 1.8s ease-in-out infinite}
+@keyframes tdepulse{0%,100%{transform:scale(1)}50%{transform:scale(1.07)}}
+#tde .kit.promo input:checked + span{background:linear-gradient(135deg,#C0519A,#a23d82);border-color:var(--mint);box-shadow:0 0 0 4px var(--mint),0 8px 22px rgba(192,81,154,.35)}
+#tde fieldset.bad .kit.promo > span{background:linear-gradient(135deg,#C0519A,#a23d82)}
+@media (prefers-reduced-motion:reduce){#tde .kit.promo .badge{animation:none}}
+
 </style>
 <style>body{margin:0;background:#fff7fb}</style>
 </head>
@@ -104,8 +116,8 @@
         <label class="kit"><input type="radio" name="kit" value="Kit Full"><span class="kitd"><span>Kit Full <small>164 etiquetas</small><b class="price">$24.900</b></span><ul class="kd"><li><b>120</b> para lápices y marcadores</li><li><b>24</b> para cuadernos, carpetas y libros</li><li><b>15</b> para útiles varios</li></ul></span></label>
         <label class="kit"><input type="radio" name="kit" value="Kit Smart"><span class="kitd"><span>Kit Smart <small>70 etiquetas</small><b class="price">$17.900</b></span><ul class="kd"><li><b>40</b> para lápices y marcadores</li><li><b>12</b> para cuadernos, carpetas y libros</li><li><b>18</b> para útiles varios</li></ul></span></label>
         <label class="kit"><input type="radio" name="kit" value="Kit Mini (papel autoadhesivo)"><span class="kitd"><span>Kit Mini <small>40 etiquetas en papel autoadhesivo</small><b class="price">$11.900</b></span><ul class="kd"><li><b>32</b> etiquetas de 5 x 1 cm</li><li><b>8</b> etiquetas de 6 x 3,5 cm</li></ul></span></label>
-        <label class="kit"><input type="radio" name="kit" value="Kit Mini (OPP resistente al agua)"><span>Kit Mini OPP <small>40 etiquetas resistentes al agua</small><b class="price">$15.900</b></span></label>
-        <label class="kit"><input type="radio" name="kit" value="Promo: Kit Full + Kit Mini OPP"><span>¡APROVECHÁ NUESTRA SUPER PROMO! <small>Kit Full + Kit Mini OPP resistente al agua</small><b class="price">$34.900</b></span></label>
+        <label class="kit"><input type="radio" name="kit" value="Kit Mini (OPP resistente al agua)"><span class="kitd"><span>Kit Mini OPP <small>40 etiquetas resistentes al agua</small><b class="price">$15.900</b></span><ul class="kd"><li><b>32</b> etiquetas de 5 x 1 cm</li><li><b>8</b> etiquetas de 6 x 3,5 cm</li><li>Resistentes al agua</li></ul></span></label>
+        <label class="kit promo"><input type="radio" name="kit" value="Promo: Kit Full + Kit Mini OPP"><span><em class="badge">Ahorrás $5.900</em>¡APROVECHÁ NUESTRA SUPER PROMO! <small>Kit Full + Kit Mini OPP resistente al agua</small><s class="was">$40.800</s><b class="price">$34.900</b></span></label>
         <label class="kit"><input type="radio" name="kit" value="Quiero otro diseño"><span>Quiero otro diseño</span></label>
       </div>
     </fieldset>
