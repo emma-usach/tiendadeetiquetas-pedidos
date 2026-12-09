@@ -127,7 +127,7 @@
 
   <section class="step" id="paso1">
     <h2>2. Elegí tu diseño</h2>
-    <p>Buscá una temática y tocala para ver sus diseños.</p>
+    <p>Buscá tu temática y elegí el diseño que más te guste. <strong style="color:var(--text)">Todo el kit lleva el mismo diseño.</strong></p>
     <input type="search" id="buscar" placeholder="Buscá: Boca, Frozen, unicornios…" enterkeyhint="search" aria-label="Buscar temática" autocomplete="off">
     <div class="grid" id="grid"></div>
     <p class="none hide" id="nores">No encontramos esa temática. Probá con otra palabra o mandanos tu propia imagen.</p>
@@ -156,7 +156,7 @@
     <label for="grado">¿Querés agregar el grado?<span class="opt">Opcional</span> <span class="hint">ej. 3.° B</span></label>
     <input type="text" id="grado" autocomplete="off">
 
-    <label for="tipo">¿Querés cambiar la tipografía?<span class="opt">Opcional</span> <span class="hint">ej. el diseño de Tobías con la letra del de Juan</span></label>
+    <label for="tipo">¿Querés cambiar la tipografía o usar mayúsculas o minúsculas?<span class="opt">Opcional</span> <span class="hint">ej. todo en mayúsculas, o el diseño de Tobías con la letra del de Juan</span></label>
     <input type="text" id="tipo" autocomplete="off">
 
     <label for="color">¿Querés cambiar el color de la letra?<span class="opt">Opcional</span> <span class="hint">ej. en celeste</span></label>
@@ -168,13 +168,13 @@
     <fieldset id="f-ent" aria-labelledby="entlbl">
       <span class="legend" id="entlbl">¿Retirás o necesitás envío?<span class="req" aria-hidden="true">*</span></span>
       <div class="kits">
-        <label class="kit"><input type="radio" name="ent" value="Retiro por Villa Crespo"><span>Retiro por Villa Crespo</span></label>
+        <label class="kit"><input type="radio" name="ent" value="Retiro por Villa Crespo"><span>Retiro por Villa Crespo <small>Martes y jueves de 15 a 20 hs</small></span></label>
         <label class="kit"><input type="radio" name="ent" value="Envío en CABA ($7.900)"><span>Envío en CABA <b class="price">$7.900</b></span></label>
-        <label class="kit"><input type="radio" name="ent" value="Envío fuera de capital"><span>Envío fuera de capital</span></label>
+        <label class="kit"><input type="radio" name="ent" value="Envío fuera de CABA"><span>Envío fuera de CABA <small>Por Correo Argentino o Andreani, a domicilio o a punto de retiro. Podés ver el costo en la tienda ingresando tu código postal.</small></span></label>
       </div>
     </fieldset>
     <div class="fielderr" id="e-ent">Elegí cómo lo recibís.</div>
-    <div id="fuera" class="hide hint" style="margin-top:8px">Para envíos fuera de capital, te paso el link de la tienda para hacer la compra.</div>
+    <div id="fuera" class="hide hint" style="margin-top:8px">Para envíos fuera de CABA, te paso el link de la tienda para hacer la compra. Si querés ver antes el costo del envío, entrá a <a href="https://www.tiendadeetiquetas.com.ar/" target="_blank" rel="noopener" style="color:var(--pink);font-weight:700">la tienda</a> e ingresá tu código postal.</div>
     <div id="dirwrap" class="hide">
       <label for="dir">¿Dónde sería el envío?<span class="req" aria-hidden="true">*</span> <span class="hint">dirección y barrio o localidad</span></label>
       <input type="text" id="dir" autocomplete="street-address" aria-required="true">
@@ -393,7 +393,8 @@ var CATALOGO = [
   }
   /* ---------- Galería de temáticas ---------- */
   var IMG = "https://acdn-us.mitiendanube.com/stores/001/832/438/products/";
-  var POR_PAGINA = 6;
+  /* Filas completas: 8 cuando entran 4 por fila, 9 cuando entran 3 */
+  var POR_PAGINA = (window.matchMedia && window.matchMedia("(min-width:460px)").matches) ? 8 : 9;
   var busqueda = "", mostrar = POR_PAGINA, actual = null, sel = null;
   function norm(s){ return s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, ""); }
   function foto(t, size){ return IMG + t[3] + (size === "big" ? "-1024-1024.webp" : "-320-0.webp"); }
